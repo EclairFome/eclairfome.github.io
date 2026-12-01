@@ -1,20 +1,25 @@
 (function(exports, jsxRuntime) {
     Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 
-    var PLUGIN_VERSION = "1.9.0";
+    var PLUGIN_VERSION = "2.0.0";
     var APP_ID = "1054951789318909972";
     var PC_VENCORD_APP_ID = "1108588077900898414";
     var MOBILE_SOCKET_ID = "Multi-Scrobbler@Vendetta";
     var MOBILE_PID = 2312;
     var TIDAL_LOGO_URL = "https://cdn.rcd.gg/PreMiD/websites/T/Tidal/assets/logo.png";
     var DEFAULT_COVER_HASH = "2a96cbd8b46e442fc41c2b86b821562f";
+    var LISTENBRAINZ_API_BASE = "https://api.listenbrainz.org/1";
+    var DEFAULT_LB_USERNAME = "Eclaira";
+    var DEFAULT_LB_TOKEN = "c7c484b8-e90b-4626-bd48-752caa26bd8c";
+    var LEGACY_LASTFM_USER = "EclairFome";
+    var LEGACY_LASTFM_KEY = "48257fff1da36374e5522726402608c7";
     var PAUSE_GRACE_MS = 1800000; // 30 minutes
     var PC_HOLDOFF_MS = 45000; // 45s holdoff after PC activity seen while desktop is online
     var PC_HEAD_START_MS = 15000; // 15s head start for PC to post activity when desktop is online
 
     var defaultSettings = {
-        username: "EclairFome",
-        apiKey: "48257fff1da36374e5522726402608c7",
+        username: DEFAULT_LB_USERNAME,
+        apiKey: DEFAULT_LB_TOKEN,
         appName: "{{artist}} - {{name}}",
         timeInterval: 5,
         showTimestamp: true,
@@ -76,9 +81,20 @@
         });
     }
 
+    function normalizeMigratedSettings(cfg) {
+        if (!cfg) return cfg;
+        if (!cfg.username || cfg.username === LEGACY_LASTFM_USER) {
+            cfg.username = DEFAULT_LB_USERNAME;
+        }
+        if (!cfg.apiKey || cfg.apiKey === LEGACY_LASTFM_KEY) {
+            cfg.apiKey = DEFAULT_LB_TOKEN;
+        }
+        return cfg;
+    }
+
     function getSettings() {
         var cached = (storageRef && storageRef.cache) || {};
-        return Object.assign({}, defaultSettings, liveSettings, cached);
+        return normalizeMigratedSettings(Object.assign({}, defaultSettings, liveSettings, cached));
     }
 
     function getDispatcher() {
@@ -435,45 +451,43 @@
         return await withTimeout(res.json(), timeoutMs || 6000);
     }
 
-    async function fetchLatestLastFmTrack(cfg, skipExtras) {
-        if (!cfg.username || !cfg.apiKey) {
-            throw new Error("Last.fm username or API key not set");
+    async function fetchLatestTrack(cfg, skipExtras) {
+        if (!cfg.username) {
+            throw new Error("ListenBrainz username not set");
         }
-        var qs = "method=user.getrecenttracks&user=" + encodeURIComponent(cfg.username) +
-                 "&api_key=" + encodeURIComponent(cfg.apiKey) +
-                 "&limit=1&extended=1&format=json&_=" + Date.now();
-        var url = "https://ws.audioscrobbler.com/2.0/?" + qs;
-        var json = await fetchJsonWithTimeout(url, {
-            headers: {
-                "Cache-Control": "no-cache, no-store",
-                "Pragma": "no-cache"
-            }
+        var headers = {};
+        if (cfg.apiKey && String(cfg.apiKey).indexOf("-") !== -1) {
+            headers.Authorization = "Token " + cfg.apiKey;
+        }
+        var encodedUser = encodeURIComponent(cfg.username);
+        var nowJson = await fetchJsonWithTimeout(LISTENBRAINZ_API_BASE + "/user/" + encodedUser + "/playing-now", {
+            headers: headers
         }, 6000);
-        if (json.error) throw new Error(json.message || ("Last.fm Error " + json.error));
 
-        var track = json?.recenttracks?.track?.[0];
-        if (!track) return null;
+        var listen = nowJson?.payload?.listens?.[0];
+        var rawNowPlaying = Boolean(listen);
+        var uts = Math.floor(Date.now() / 1000);
 
-        var rawNowPlaying = !!(track["@attr"] && track["@attr"].nowplaying);
-        var uts = track.date && track.date.uts ? parseInt(track.date.uts, 10) : Math.floor(Date.now() / 1000);
-        var isRecentScrobble = (track.date && track.date.uts) ? ((Date.now() - (uts * 1000)) < PAUSE_GRACE_MS) : false;
-        var nowPlaying = rawNowPlaying || isRecentScrobble;
+        if (!listen) {
+            var listensJson = await fetchJsonWithTimeout(LISTENBRAINZ_API_BASE + "/user/" + encodedUser + "/listens?count=1", {
+                headers: headers
+            }, 6000);
+            var latestListen = listensJson?.payload?.listens?.[0];
+            if (!latestListen) return null;
+            uts = latestListen.listened_at ? parseInt(latestListen.listened_at, 10) : uts;
+            var isRecentScrobble = (Date.now() - (uts * 1000)) < PAUSE_GRACE_MS;
+            if (!isRecentScrobble) return null;
+            listen = latestListen;
+        }
 
-        var extractText = function(obj, fallbackKey) {
-            if (!obj) return "";
-            if (typeof obj === "string") return obj;
-            return obj["#text"] || obj[fallbackKey || "name"] || "";
-        };
+        var meta = listen.track_metadata;
+        if (!meta) return null;
 
-        var trackName = track.name || "Unknown Track";
-        var artistName = extractText(track.artist, "name") || "Unknown Artist";
-        var albumName = extractText(track.album, "title") || "";
-
-        var cleanArt = function(artUrl) {
-            if (!artUrl || typeof artUrl !== "string") return null;
-            if (artUrl.includes(DEFAULT_COVER_HASH)) return null;
-            return artUrl.replace("://lastfm-img.freetls.fastly.net/", "://lastfm.freetls.fastly.net/");
-        };
+        var nowPlaying = true;
+        var trackName = meta.track_name || "Unknown Track";
+        var artistName = meta.artist_name || "Unknown Artist";
+        var albumName = meta.release_name || "";
+        var info = meta.additional_info || {};
 
         var artistParts = artistName.split(/,|&|\bfeat\.?\b|\bft\.?\b/i).map(function(s) { return s.trim(); }).filter(Boolean);
         var artistVariants = [artistName];
@@ -486,37 +500,21 @@
         var cleanTrackName = trackName.replace(/\s*[\(\[](?:feat\.?|ft\.?|with)\s+[^\)\]]+[\)\]]/gi, "").trim() || trackName;
 
         var durationSec = null;
-        var endTimestamp = null;
-        var trackInfoArt = null;
+        if (info.duration_ms > 0) {
+            durationSec = Math.floor(Number(info.duration_ms) / 1000);
+        } else if (info.duration > 0) {
+            durationSec = Math.floor(Number(info.duration));
+        }
+        var endTimestamp = durationSec ? (uts + durationSec) : null;
+        var albumArt = null;
 
-        if (nowPlaying && !skipExtras) {
-            for (var avIdx = 0; avIdx < Math.min(artistVariants.length, 2); avIdx++) {
-                try {
-                    var infoQs = "method=track.getInfo&track=" + encodeURIComponent(trackName) +
-                                 "&artist=" + encodeURIComponent(artistVariants[avIdx]) +
-                                 "&autocorrect=1&api_key=" + encodeURIComponent(cfg.apiKey) +
-                                 "&format=json&_=" + Date.now();
-                    var infoJson = await fetchJsonWithTimeout("https://ws.audioscrobbler.com/2.0/?" + infoQs, {}, 4000);
-                    var durMs = infoJson?.track?.duration ? parseInt(infoJson.track.duration, 10) : 0;
-                    if (durMs > 0 && !durationSec) {
-                        durationSec = Math.floor(durMs / 1000);
-                        endTimestamp = uts + durationSec;
-                    }
-                    var tImgs = infoJson?.track?.album?.image;
-                    if (Array.isArray(tImgs) && !trackInfoArt) {
-                        var lg = tImgs.find(function(x) { return x.size === "extralarge"; }) || tImgs.find(function(x) { return x.size === "large"; });
-                        if (lg) trackInfoArt = cleanArt(lg["#text"]);
-                    }
-                    if (durationSec && trackInfoArt) break;
-                } catch (e) {}
-            }
+        if (!skipExtras && info.release_mbid) {
+            albumArt = "https://coverartarchive.org/release/" + info.release_mbid + "/front-500";
+        } else if (!skipExtras && info.release_group_mbid) {
+            albumArt = "https://coverartarchive.org/release-group/" + info.release_group_mbid + "/front-500";
         }
 
-        var imgArr = Array.isArray(track.image) ? track.image : [];
-        var primaryImg = imgArr.find(function(x) { return x.size === "extralarge"; }) || imgArr.find(function(x) { return x.size === "large"; });
-        var albumArt = cleanArt(primaryImg && primaryImg["#text"]) || trackInfoArt;
-
-        // iTunes high-res cover & duration fallback (when Last.fm is missing cover art OR duration)
+        // iTunes high-res cover & duration fallback (when Cover Art Archive or duration is missing)
         if ((!albumArt || !durationSec) && nowPlaying && !skipExtras) {
             var cKey = (artistName + "\0" + trackName + "\0" + albumName).toLowerCase();
             var cachedItunes = fallbackArtCache.get(cKey);
@@ -573,7 +571,7 @@
             artist: artistName,
             album: albumName,
             albumArt: albumArt,
-            url: track.url || (artistName + " - " + trackName),
+            url: info.origin_url || ("https://listen.tidal.com/search?q=" + encodeURIComponent(artistName + " " + trackName)),
             nowPlaying: nowPlaying,
             rawNowPlaying: rawNowPlaying,
             from: uts,
@@ -595,7 +593,7 @@
             }
 
             var cfg = getSettings();
-            var track = await fetchLatestLastFmTrack(cfg, pcAlreadyShowing);
+            var track = await fetchLatestTrack(cfg, pcAlreadyShowing);
 
             if (state.stopped) return;
 
@@ -801,11 +799,17 @@
         clearActivity();
     }
 
-    async function testLastFmConnection(username, apiKey) {
-        if (!username || !apiKey) return false;
+    async function testListenBrainzConnection(username, token) {
+        if (!username) return false;
         try {
-            var json = await fetchJsonWithTimeout("https://ws.audioscrobbler.com/2.0/?method=user.getinfo&user=" + encodeURIComponent(username) + "&api_key=" + encodeURIComponent(apiKey) + "&format=json&_=" + Date.now(), {}, 5000);
-            return !json.error;
+            var headers = {};
+            if (token && String(token).indexOf("-") !== -1) {
+                headers.Authorization = "Token " + token;
+            }
+            var json = await fetchJsonWithTimeout(LISTENBRAINZ_API_BASE + "/user/" + encodeURIComponent(username) + "/listen-count", {
+                headers: headers
+            }, 5000);
+            return Boolean(json && json.payload && typeof json.payload.count === "number");
         } catch (e) {
             return false;
         }
@@ -821,12 +825,12 @@
 
         var js = (props && props.api && props.api.jsonStorage) || storageRef;
         var hooked = (js && typeof js.use === "function") ? js.use() : {};
-        var current = Object.assign({}, defaultSettings, liveSettings, hooked);
+        var current = normalizeMigratedSettings(Object.assign({}, defaultSettings, liveSettings, hooked));
 
-        var userState = R.useState(current.username || "EclairFome");
+        var userState = R.useState(current.username || DEFAULT_LB_USERNAME);
         var username = userState[0], setUsername = userState[1];
 
-        var keyState = R.useState(current.apiKey || "48257fff1da36374e5522726402608c7");
+        var keyState = R.useState(current.apiKey || DEFAULT_LB_TOKEN);
         var apiKey = keyState[0], setApiKey = keyState[1];
 
         var listenState = R.useState(current.listeningTo !== false);
@@ -884,10 +888,10 @@
         return R.createElement(ScrollView, { keyboardShouldPersistTaps: "handled" },
             R.createElement(Page, null,
                 R.createElement(Stack, { spacing: 20 },
-                    R.createElement(TableRowGroup, { title: "Last.fm Credentials" },
+                    R.createElement(TableRowGroup, { title: "ListenBrainz Credentials" },
                         TextInput ? R.createElement(TextInput, {
-                            label: "Last.fm Username",
-                            placeholder: "e.g. EclairFome",
+                            label: "ListenBrainz Username",
+                            placeholder: "e.g. Eclaira",
                             defaultValue: username,
                             onChange: function(val) {
                                 setUsername(val);
@@ -895,8 +899,8 @@
                             }
                         }) : null,
                         TextInput ? R.createElement(TextInput, {
-                            label: "Last.fm API Key",
-                            placeholder: "API Key",
+                            label: "ListenBrainz Token (Optional)",
+                            placeholder: "User Token",
                             defaultValue: apiKey,
                             onChange: function(val) {
                                 setApiKey(val);
@@ -963,18 +967,18 @@
                             subLabel: statusMsg
                         }) : null,
                         Button ? R.createElement(Button, {
-                            text: "Test Last.fm & Refresh Now",
+                            text: "Test ListenBrainz & Refresh Now",
                             variant: "primary",
                             onPress: async function() {
-                                setStatusMsg("Testing Last.fm & refreshing presence...");
-                                var ok = await testLastFmConnection(username, apiKey);
+                                setStatusMsg("Testing ListenBrainz & refreshing presence...");
+                                var ok = await testListenBrainzConnection(username, apiKey);
                                 if (ok) {
                                     state.lastTrackKey = null;
                                     state.isUpdating = false;
                                     await updateActivity();
                                     setStatusMsg("✅ Connected & refreshed! Track: " + (state.lastActiveTrack ? (state.lastActiveTrack.artist + " - " + state.lastActiveTrack.name) : "No active track"));
                                 } else {
-                                    setStatusMsg("❌ Failed to connect. Check username/API key.");
+                                    setStatusMsg("❌ Failed to connect. Check ListenBrainz username.");
                                 }
                             }
                         }) : null

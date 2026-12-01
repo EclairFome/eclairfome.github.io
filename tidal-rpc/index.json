@@ -5,17 +5,30 @@
   "plugins": {
     "eclairfome.tidal-rpc": {
       "name": "Tidal Music Presence",
-      "description": "Displays TIDAL listening status via Last.fm scrobbles, seamlessly yielding when PC is active.",
+      "description": "Displays TIDAL listening status via ListenBrainz, seamlessly yielding when PC is active.",
       "author": "EclairFome",
       "icon": "MusicIcon",
       "channels": {
-        "latest": "1.9.0"
+        "latest": "2.0.0"
       },
       "versions": {
+        "2.0.0": {
+          "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@2.0.0.zip",
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
         "1.9.0": {
           "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@1.9.0.zip",
-          "sha256": "35db1f915ec4736a769a5159762b4e1ac7d87bf8f70d2bc6baa6bae20a01947a",
-          "size": 10284,
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -27,8 +40,8 @@
         },
         "1.8.0": {
           "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@1.8.0.zip",
-          "sha256": "35db1f915ec4736a769a5159762b4e1ac7d87bf8f70d2bc6baa6bae20a01947a",
-          "size": 10284,
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -40,8 +53,8 @@
         },
         "1.7.0": {
           "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@1.7.0.zip",
-          "sha256": "35db1f915ec4736a769a5159762b4e1ac7d87bf8f70d2bc6baa6bae20a01947a",
-          "size": 10284,
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -53,8 +66,8 @@
         },
         "1.6.0": {
           "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@1.6.0.zip",
-          "sha256": "35db1f915ec4736a769a5159762b4e1ac7d87bf8f70d2bc6baa6bae20a01947a",
-          "size": 10284,
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -66,8 +79,8 @@
         },
         "1.5.0": {
           "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@1.5.0.zip",
-          "sha256": "35db1f915ec4736a769a5159762b4e1ac7d87bf8f70d2bc6baa6bae20a01947a",
-          "size": 10284,
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -79,8 +92,8 @@
         },
         "1.4.0": {
           "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@1.4.0.zip",
-          "sha256": "35db1f915ec4736a769a5159762b4e1ac7d87bf8f70d2bc6baa6bae20a01947a",
-          "size": 10284,
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -92,8 +105,8 @@
         },
         "1.3.0": {
           "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@1.3.0.zip",
-          "sha256": "35db1f915ec4736a769a5159762b4e1ac7d87bf8f70d2bc6baa6bae20a01947a",
-          "size": 10284,
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -105,8 +118,8 @@
         },
         "1.2.0": {
           "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@1.2.0.zip",
-          "sha256": "35db1f915ec4736a769a5159762b4e1ac7d87bf8f70d2bc6baa6bae20a01947a",
-          "size": 10284,
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -118,8 +131,8 @@
         },
         "1.1.0": {
           "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@1.1.0.zip",
-          "sha256": "35db1f915ec4736a769a5159762b4e1ac7d87bf8f70d2bc6baa6bae20a01947a",
-          "size": 10284,
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -131,8 +144,8 @@
         },
         "1.0.0": {
           "url": "https://eclairfome.github.io/tidal-rpc/pool/eclairfome.tidal-rpc@1.0.0.zip",
-          "sha256": "35db1f915ec4736a769a5159762b4e1ac7d87bf8f70d2bc6baa6bae20a01947a",
-          "size": 10284,
+          "sha256": "057636919be4d20c16560b15c31b91d54cb316e8321da800b6cfd73e721224d6",
+          "size": 10116,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
