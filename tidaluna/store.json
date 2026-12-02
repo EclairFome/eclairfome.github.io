@@ -1,0 +1,11 @@
+{
+  "name": "@eclairfome/tidaluna",
+  "description": "Custom TidaLuna plugins",
+  "author": {
+    "name": "eclairfome",
+    "url": "https://github.com/EclairFome"
+  },
+  "plugins": [
+    "VolumeScrollFix.mjs"
+  ]
+}
