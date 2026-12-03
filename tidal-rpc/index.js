@@ -1,7 +1,7 @@
 (function(exports, jsxRuntime) {
     Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 
-    var PLUGIN_VERSION = "2.0.0";
+    var PLUGIN_VERSION = "2.1.0";
     var APP_ID = "1054951789318909972";
     var PC_VENCORD_APP_ID = "1108588077900898414";
     var MOBILE_SOCKET_ID = "Multi-Scrobbler@Vendetta";
@@ -554,6 +554,33 @@
                         }
                         if (cachedItunes.art && cachedItunes.durationSec) break;
                     } catch (e) {}
+                }
+                if (!cachedItunes.art || !cachedItunes.durationSec) {
+                    for (var dzIdx = 0; dzIdx < itunesQueries.length; dzIdx++) {
+                        try {
+                            var dzTerm = encodeURIComponent(itunesQueries[dzIdx]);
+                            var dzJson = await fetchJsonWithTimeout("https://api.deezer.com/search?q=" + dzTerm + "&limit=5", {}, 4000);
+                            var dzResults = Array.isArray(dzJson?.data) ? dzJson.data : [];
+                            var dzMatches = dzResults.filter(function(r) {
+                                var rA = (r.artist && r.artist.name ? r.artist.name : "").toLowerCase();
+                                if (!rA) return false;
+                                return artistVariants.some(function(v) {
+                                    var vLow = v.toLowerCase();
+                                    return rA.includes(vLow) || vLow.includes(rA);
+                                });
+                            });
+                            var dzMatch = dzMatches.find(function(r) {
+                                var rt = (r.title || "").toLowerCase();
+                                return rt === trackName.toLowerCase() || rt === cleanTrackName.toLowerCase();
+                            }) || dzMatches[0];
+                            if (dzMatch) {
+                                var dzArt = dzMatch.album && (dzMatch.album.cover_xl || dzMatch.album.cover_big || dzMatch.album.cover_medium);
+                                if (dzArt && !cachedItunes.art) cachedItunes.art = dzArt;
+                                if (dzMatch.duration > 0 && !cachedItunes.durationSec) cachedItunes.durationSec = Math.floor(dzMatch.duration);
+                            }
+                            if (cachedItunes.art && cachedItunes.durationSec) break;
+                        } catch (e) {}
+                    }
                 }
                 fallbackArtCache.set(cKey, cachedItunes);
             }
