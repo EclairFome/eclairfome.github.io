@@ -81,13 +81,22 @@
     }
 
     const query = `${track.title} ${track.artist}`;
-    const itunesUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=1`;
+    const itunesUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=10`;
+    const artistLower = (track.artist || "").trim().toLowerCase();
+    const titleLower = (track.title || "").trim().toLowerCase();
 
     return fetch(itunesUrl)
       .then((r) => r.json())
       .then((res) => {
-        if (res.results && res.results.length > 0 && res.results[0].previewUrl) {
-          track.preview_url = res.results[0].previewUrl;
+        const results = (res && res.results) || [];
+        const matched = results.filter((r) => {
+          const ra = (r.artistName || "").trim().toLowerCase();
+          return artistLower && (ra.includes(artistLower) || artistLower.includes(ra));
+        });
+        const exact = matched.find((r) => (r.trackName || "").trim().toLowerCase() === titleLower && r.previewUrl);
+        const best = exact || matched.find((r) => r.previewUrl);
+        if (best && best.previewUrl) {
+          track.preview_url = best.previewUrl;
           return track.preview_url;
         }
         return fetchDeezerJsonp(query);

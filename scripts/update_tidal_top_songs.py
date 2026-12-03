@@ -73,23 +73,33 @@ def fetch_itunes_song_info(title: str, artist: str) -> tuple[str, str]:
         return "", ""
     try:
         query = f"{title} {artist}"
-        url = f"https://itunes.apple.com/search?term={urllib.parse.quote(query)}&entity=song&limit=5"
+        url = f"https://itunes.apple.com/search?term={urllib.parse.quote(query)}&entity=song&limit=10"
         resp = requests.get(url, timeout=6)
         if resp.ok:
             results = resp.json().get("results", [])
             artist_lower = artist.strip().lower()
             title_lower = title.strip().lower()
-            # Prefer a result matching both artist and track title
-            ordered = [
-                r for r in results
-                if artist_lower in (r.get("artistName", "") or "").lower()
-                and title_lower in (r.get("trackName", "") or "").lower()
-            ] + [
-                r for r in results
-                if artist_lower in (r.get("artistName", "") or "").lower()
-            ] + results
-            preview = next((r.get("previewUrl") for r in ordered if r.get("previewUrl")), "")
-            genre = next((r.get("primaryGenreName") for r in ordered if r.get("primaryGenreName")), "")
+
+            def score(r):
+                r_artist = (r.get("artistName", "") or "").strip().lower()
+                r_title = (r.get("trackName", "") or "").strip().lower()
+                if artist_lower not in r_artist and r_artist not in artist_lower:
+                    return -1
+                s = 0
+                if r_artist == artist_lower:
+                    s += 4
+                else:
+                    s += 1
+                if r_title == title_lower:
+                    s += 4
+                elif title_lower in r_title:
+                    s += 2
+                return s
+
+            matched = [r for r in results if score(r) >= 0]
+            matched.sort(key=score, reverse=True)
+            preview = next((r.get("previewUrl") for r in matched if r.get("previewUrl")), "")
+            genre = next((r.get("primaryGenreName") for r in matched if r.get("primaryGenreName")), "")
             return preview or "", genre or ""
     except Exception:
         pass
@@ -143,67 +153,118 @@ def get_artist_avatar(name: str, tidal_img: str, fallback_cover: str = "") -> st
 def get_artist_genre(name: str) -> str:
     """Fetches artist primary genre name via iTunes Search API."""
     try:
-        url = f"https://itunes.apple.com/search?term={urllib.parse.quote(name)}&entity=musicArtist&limit=1"
+        url = f"https://itunes.apple.com/search?term={urllib.parse.quote(name)}&entity=musicArtist&limit=3"
         resp = requests.get(url, timeout=4)
         if resp.ok:
             results = resp.json().get("results", [])
-            if results and results[0].get("primaryGenreName"):
-                return results[0]["primaryGenreName"]
+            name_lower = name.strip().lower()
+            for r in results:
+                r_name = (r.get("artistName") or "").strip().lower()
+                if (name_lower in r_name or r_name in name_lower) and r.get("primaryGenreName"):
+                    return r["primaryGenreName"]
     except Exception:
         pass
     return ""
 
 
+def fetch_deezer_song_info(track_title: str, artist_name: str) -> tuple[str, str]:
+    """Looks up a 30s preview URL and album genre via Deezer, strictly matching the artist."""
+    if not track_title:
+        return "", ""
+    try:
+        q = f"{track_title} {artist_name}"
+        resp = requests.get(
+            f"https://api.deezer.com/search?q={urllib.parse.quote(q)}&limit=8",
+            timeout=5,
+        )
+        if resp.ok:
+            artist_lower = artist_name.strip().lower()
+            title_lower = track_title.strip().lower()
+            items = resp.json().get("data", [])
+
+            def score(item):
+                r_artist = ((item.get("artist") or {}).get("name") or "").strip().lower()
+                r_title = (item.get("title") or "").strip().lower()
+                if artist_lower not in r_artist and r_artist not in artist_lower:
+                    return -1
+                s = 4 if r_artist == artist_lower else 1
+                if r_title == title_lower:
+                    s += 4
+                elif title_lower in r_title:
+                    s += 2
+                return s
+
+            matched = [it for it in items if score(it) >= 0]
+            matched.sort(key=score, reverse=True)
+            if matched:
+                best = matched[0]
+                preview = best.get("preview") or ""
+                genre = ""
+                album_id = (best.get("album") or {}).get("id")
+                if album_id:
+                    alb_resp = requests.get(f"https://api.deezer.com/album/{album_id}", timeout=4)
+                    if alb_resp.ok:
+                        genres = ((alb_resp.json().get("genres") or {}).get("data") or [])
+                        if genres and genres[0].get("name"):
+                            genre = genres[0]["name"]
+                return preview, genre
+    except Exception:
+        pass
+    return "", ""
+
+
 def get_deezer_genre(track_title: str, artist_name: str) -> str:
     """Backup genre lookup via Deezer track/album or artist album metadata."""
     try:
-        if track_title:
-            q = f"{track_title} {artist_name}"
-            resp = requests.get(
-                f"https://api.deezer.com/search?q={urllib.parse.quote(q)}&limit=3",
-                timeout=4,
-            )
-            if resp.ok:
-                for item in resp.json().get("data", []):
-                    album_id = (item.get("album") or {}).get("id")
-                    if album_id:
-                        alb_resp = requests.get(f"https://api.deezer.com/album/{album_id}", timeout=4)
-                        if alb_resp.ok:
-                            genres = ((alb_resp.json().get("genres") or {}).get("data") or [])
-                            if genres and genres[0].get("name"):
-                                return genres[0]["name"]
+        _, track_genre = fetch_deezer_song_info(track_title, artist_name)
+        if track_genre:
+            return track_genre
 
         art_resp = requests.get(
             f"https://api.deezer.com/search/artist?q={urllib.parse.quote(artist_name)}&limit=3",
             timeout=4,
         )
         if art_resp.ok:
+            name_lower = artist_name.strip().lower()
             artists_data = art_resp.json().get("data", [])
-            if artists_data:
-                art_id = artists_data[0].get("id")
-                if art_id:
-                    albs_resp = requests.get(
-                        f"https://api.deezer.com/artist/{art_id}/albums?limit=3",
-                        timeout=4,
-                    )
-                    if albs_resp.ok:
-                        for alb in albs_resp.json().get("data", []):
-                            album_id = alb.get("id")
-                            if album_id:
-                                full_alb = requests.get(f"https://api.deezer.com/album/{album_id}", timeout=4)
-                                if full_alb.ok:
-                                    genres = ((full_alb.json().get("genres") or {}).get("data") or [])
-                                    if genres and genres[0].get("name"):
-                                        return genres[0]["name"]
+            matched_art = next(
+                (a for a in artists_data if name_lower in (a.get("name") or "").strip().lower()),
+                artists_data[0] if artists_data else None,
+            )
+            if matched_art and matched_art.get("id"):
+                albs_resp = requests.get(
+                    f"https://api.deezer.com/artist/{matched_art['id']}/albums?limit=3",
+                    timeout=4,
+                )
+                if albs_resp.ok:
+                    for alb in albs_resp.json().get("data", []):
+                        album_id = alb.get("id")
+                        if album_id:
+                            full_alb = requests.get(f"https://api.deezer.com/album/{album_id}", timeout=4)
+                            if full_alb.ok:
+                                genres = ((full_alb.json().get("genres") or {}).get("data") or [])
+                                if genres and genres[0].get("name"):
+                                    return genres[0]["name"]
     except Exception:
         pass
     return ""
 
 
 def resolve_artist_track_genre_and_preview(track_title: str, artist_name: str) -> tuple[str, str]:
-    """Returns (genre, preview_url) prioritizing top-track genre -> artist genre -> Deezer backup."""
-    preview_url, song_genre = fetch_itunes_song_info(track_title, artist_name)
-    genre = song_genre or get_artist_genre(artist_name) or get_deezer_genre(track_title, artist_name) or "Artist"
+    """Returns (genre, preview_url) prioritizing top-track genre -> Deezer track -> artist genre -> Deezer backup."""
+    itunes_preview, itunes_song_genre = fetch_itunes_song_info(track_title, artist_name)
+    deezer_preview, deezer_song_genre = ("", "")
+    if not itunes_preview or not itunes_song_genre:
+        deezer_preview, deezer_song_genre = fetch_deezer_song_info(track_title, artist_name)
+
+    preview_url = itunes_preview or deezer_preview
+    genre = (
+        itunes_song_genre
+        or deezer_song_genre
+        or get_artist_genre(artist_name)
+        or get_deezer_genre(track_title, artist_name)
+        or "Artist"
+    )
     return genre, preview_url
 
 
