@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "period_label": "Favorite Artists",
   "source": "TIDAL",
   "artists": [
@@ -36,7 +36,7 @@
       "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
       "genre": "Rap/Hip Hop",
       "popular_track": "Tarzan",
-      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3?hdnea=exp=1796326111~acl=/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3*~data=user_id=0,application_id=42~hmac=daea04ae2a1d7117e9ec667be416b33591355d2a27f5337ea5a6ebed6b9d21f4",
+      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3?hdnea=exp=1796368722~acl=/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3*~data=user_id=0,application_id=42~hmac=0b2fe46ce228fe23a19243cb22c1303114e624ff8fc0f0198031f841414e69eb",
       "url": "https://tidal.com/browse/artist/30816786"
     },
     {
@@ -47,15 +47,6 @@
       "popular_track": "Anova",
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/df/a1/14dfa13f-f913-c60d-bc6c-fd7d19a1db58/mzaf_8407304920528146714.plus.aac.p.m4a",
       "url": "https://tidal.com/browse/artist/33307428"
-    },
-    {
-      "rank": 5,
-      "name": "Kerchak",
-      "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
-      "genre": "Soundtrack",
-      "popular_track": "Tarzan",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/cd/3d/2d/cd3d2dbf-ec01-cc2f-9301-1c0933227ee6/mzaf_13673038466233707762.plus.aac.p.m4a",
-      "url": "https://tidal.com/browse/artist/30816786"
     }
   ]
 }
