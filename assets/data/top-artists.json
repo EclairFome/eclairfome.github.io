@@ -36,7 +36,7 @@
       "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
       "genre": "Rap/Hip Hop",
       "popular_track": "Tarzan",
-      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3?hdnea=exp=1796521233~acl=/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3*~data=user_id=0,application_id=42~hmac=f59ff4e09779aa63b6359189df1df703605257890e4763490fe88511255d4495",
+      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3?hdnea=exp=1796551396~acl=/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3*~data=user_id=0,application_id=42~hmac=cebbd8a94ad8260a4ae8ff6a0e47725c5856458be1ea948b2f9b5881bd328b44",
       "url": "https://tidal.com/browse/artist/30816786"
     },
     {
@@ -45,7 +45,7 @@
       "avatar": "https://resources.tidal.com/images/513eb465/092c/4d8c/971f/78f3888a10c6/750x750.jpg",
       "genre": "Rap/Hip Hop",
       "popular_track": "Urus",
-      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/e/8/f/0/e8fd8982ee338fb3ec7683f207d8ff80.mp3?hdnea=exp=1796521233~acl=/api/1/1/e/8/f/0/e8fd8982ee338fb3ec7683f207d8ff80.mp3*~data=user_id=0,application_id=42~hmac=b6617a16286e6e5ca1d6205cc5dfc581f4004617cbea99126cff95bae21fa8c8",
+      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/e/8/f/0/e8fd8982ee338fb3ec7683f207d8ff80.mp3?hdnea=exp=1796551397~acl=/api/1/1/e/8/f/0/e8fd8982ee338fb3ec7683f207d8ff80.mp3*~data=user_id=0,application_id=42~hmac=578e0d13d186e0c340e6db4beafb343ec7f10b2abb1ead612933349cd359a898",
       "url": "https://tidal.com/browse/artist/26566096"
     }
   ]
