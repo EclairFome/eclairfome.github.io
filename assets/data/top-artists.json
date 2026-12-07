@@ -18,7 +18,7 @@
       "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
       "genre": "Rap/Hip Hop",
       "popular_track": "Tarzan",
-      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3?hdnea=exp=1796608587~acl=/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3*~data=user_id=0,application_id=42~hmac=419248e40a62c701e4bce0da1120f0015bffe461278f2986175a45d46c837a48",
+      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3?hdnea=exp=1796641736~acl=/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3*~data=user_id=0,application_id=42~hmac=9a26848284868f38dd45962aff86909ea2d9c18922eabf84086388a767941d0d",
       "url": "https://tidal.com/browse/artist/30816786"
     },
     {
@@ -27,7 +27,7 @@
       "avatar": "https://cdn-images.dzcdn.net/images/artist/a55610ab343f24f7f29ba5698186523d/1000x1000-000000-80-0-0.jpg",
       "genre": "Punk",
       "popular_track": "muffled beneath the sound of the ocean",
-      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/a/a/c/0/aac401f22a6633a3d2497556fde1668a.mp3?hdnea=exp=1796608588~acl=/api/1/1/a/a/c/0/aac401f22a6633a3d2497556fde1668a.mp3*~data=user_id=0,application_id=42~hmac=6599df600a0f6c15d09e51f6998667989fd00fb834fe002db7c494ea2e8be908",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/67/cf/8267cf95-088c-6bd3-52a1-461e4203a33a/mzaf_7392535143301549032.plus.aac.p.m4a",
       "url": "https://tidal.com/browse/artist/21270307"
     },
     {
@@ -45,7 +45,7 @@
       "avatar": "https://cdn-images.dzcdn.net/images/artist/0b757cc4063467cdf3292cb2c8fa26ae/1000x1000-000000-80-0-0.jpg",
       "genre": "Prog-Rock/Art Rock",
       "popular_track": "Anova",
-      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/8/b/7/0/8b7a53124f3f56710e7eb1d6d0d81df4.mp3?hdnea=exp=1796608590~acl=/api/1/1/8/b/7/0/8b7a53124f3f56710e7eb1d6d0d81df4.mp3*~data=user_id=0,application_id=42~hmac=ac4e472108fba8192366feca8c71cdd881a2e58641692ec0a34e746572e8a2d4",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/df/a1/14dfa13f-f913-c60d-bc6c-fd7d19a1db58/mzaf_8407304920528146714.plus.aac.p.m4a",
       "url": "https://tidal.com/browse/artist/33307428"
     }
   ]
