@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-08",
   "period_label": "Favorite Artists",
   "source": "TIDAL",
   "artists": [
@@ -18,7 +18,7 @@
       "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
       "genre": "Rap/Hip Hop",
       "popular_track": "Tarzan",
-      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3?hdnea=exp=1796641736~acl=/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3*~data=user_id=0,application_id=42~hmac=9a26848284868f38dd45962aff86909ea2d9c18922eabf84086388a767941d0d",
+      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3?hdnea=exp=1796692998~acl=/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3*~data=user_id=0,application_id=42~hmac=b40469df2fa7ccef9087caa4f15e3c06ffa832b694f7a212dc4f3737c85f5b20",
       "url": "https://tidal.com/browse/artist/30816786"
     },
     {
@@ -32,12 +32,12 @@
     },
     {
       "rank": 4,
-      "name": "Candelabro",
-      "avatar": "https://resources.tidal.com/images/419daa1f/a9c0/4e2e/99ab/9199b8e083ab/750x750.jpg",
-      "genre": "Alternative",
-      "popular_track": "Señales",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/17/95/51179581-e249-e52a-5bce-744ac2982678/mzaf_17860899489840587041.plus.aac.p.m4a",
-      "url": "https://tidal.com/browse/artist/16486302"
+      "name": "Favé",
+      "avatar": "https://resources.tidal.com/images/513eb465/092c/4d8c/971f/78f3888a10c6/750x750.jpg",
+      "genre": "Rap/Hip Hop",
+      "popular_track": "Urus",
+      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/e/8/f/0/e8fd8982ee338fb3ec7683f207d8ff80.mp3?hdnea=exp=1796692999~acl=/api/1/1/e/8/f/0/e8fd8982ee338fb3ec7683f207d8ff80.mp3*~data=user_id=0,application_id=42~hmac=e7850062d68ae1c8aaa6e3837cda8a937f799e3a50b96c1fb541de92006b84d9",
+      "url": "https://tidal.com/browse/artist/26566096"
     },
     {
       "rank": 5,
