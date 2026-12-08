@@ -16,15 +16,15 @@
       "rank": 2,
       "name": "Kerchak",
       "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
-      "genre": "Rap/Hip Hop",
+      "genre": "Hip-Hop/Rap",
       "popular_track": "Tarzan",
-      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3?hdnea=exp=1796692998~acl=/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3*~data=user_id=0,application_id=42~hmac=b40469df2fa7ccef9087caa4f15e3c06ffa832b694f7a212dc4f3737c85f5b20",
+      "preview_url": "",
       "url": "https://tidal.com/browse/artist/30816786"
     },
     {
       "rank": 3,
       "name": "Your Arms Are My Cocoon",
-      "avatar": "https://cdn-images.dzcdn.net/images/artist/a55610ab343f24f7f29ba5698186523d/1000x1000-000000-80-0-0.jpg",
+      "avatar": "https://resources.tidal.com/images/0e5174a9/37fc/4d1f/a88f/8077b4171aa6/640x640.jpg",
       "genre": "Punk",
       "popular_track": "muffled beneath the sound of the ocean",
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/67/cf/8267cf95-088c-6bd3-52a1-461e4203a33a/mzaf_7392535143301549032.plus.aac.p.m4a",
@@ -34,19 +34,19 @@
       "rank": 4,
       "name": "Favé",
       "avatar": "https://resources.tidal.com/images/513eb465/092c/4d8c/971f/78f3888a10c6/750x750.jpg",
-      "genre": "Rap/Hip Hop",
+      "genre": "Hip-Hop/Rap",
       "popular_track": "Urus",
-      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/e/8/f/0/e8fd8982ee338fb3ec7683f207d8ff80.mp3?hdnea=exp=1796692999~acl=/api/1/1/e/8/f/0/e8fd8982ee338fb3ec7683f207d8ff80.mp3*~data=user_id=0,application_id=42~hmac=e7850062d68ae1c8aaa6e3837cda8a937f799e3a50b96c1fb541de92006b84d9",
+      "preview_url": "",
       "url": "https://tidal.com/browse/artist/26566096"
     },
     {
       "rank": 5,
-      "name": "Hesse Kassel",
-      "avatar": "https://cdn-images.dzcdn.net/images/artist/0b757cc4063467cdf3292cb2c8fa26ae/1000x1000-000000-80-0-0.jpg",
+      "name": "samlrc",
+      "avatar": "https://resources.tidal.com/images/2971b0bf/ef8f/4452/ae93/72105324d3ba/640x640.jpg",
       "genre": "Prog-Rock/Art Rock",
-      "popular_track": "Anova",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/df/a1/14dfa13f-f913-c60d-bc6c-fd7d19a1db58/mzaf_8407304920528146714.plus.aac.p.m4a",
-      "url": "https://tidal.com/browse/artist/33307428"
+      "popular_track": "Sinner",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/f5/ac/1ff5acb3-a97c-754f-b171-d1fc7102d5ab/mzaf_1144172479562800941.plus.aac.p.m4a",
+      "url": "https://tidal.com/browse/artist/15123573"
     }
   ]
 }
