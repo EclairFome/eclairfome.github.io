@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "period_label": "Favorite Artists",
   "source": "TIDAL",
   "artists": [
@@ -16,37 +16,37 @@
       "rank": 2,
       "name": "Kerchak",
       "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
-      "genre": "Hip-Hop/Rap",
+      "genre": "Rap/Hip Hop",
       "popular_track": "Tarzan",
-      "preview_url": "",
+      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3?hdnea=exp=1796777161~acl=/api/1/1/2/a/b/0/2abcb5d7842ef47c9d8a807fcfb6ba03.mp3*~data=user_id=0,application_id=42~hmac=d9e7cac8c8102090e9c7db03651753530a81ab36924a5f243862ed04cba3a653",
       "url": "https://tidal.com/browse/artist/30816786"
     },
     {
       "rank": 3,
+      "name": "Cosmo Sheldrake",
+      "avatar": "https://resources.tidal.com/images/53ba1288/f660/4179/9ce7/778ef237bb1a/750x750.jpg",
+      "genre": "Films/Games",
+      "popular_track": "Avian Elegy",
+      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/f/9/c/0/f9cccb95c5602522a0b126cdf1c04038.mp3?hdnea=exp=1796777161~acl=/api/1/1/f/9/c/0/f9cccb95c5602522a0b126cdf1c04038.mp3*~data=user_id=0,application_id=42~hmac=9be4efc7257e6b0d5a7c6e52db017379342604f0d3ac2d855bfa46e20ea2aaf2",
+      "url": "https://tidal.com/browse/artist/5462037"
+    },
+    {
+      "rank": 4,
       "name": "Your Arms Are My Cocoon",
-      "avatar": "https://resources.tidal.com/images/0e5174a9/37fc/4d1f/a88f/8077b4171aa6/640x640.jpg",
+      "avatar": "https://cdn-images.dzcdn.net/images/artist/77b911c2d4b6ae2bcc108ce24768ba03/1000x1000-000000-80-0-0.jpg",
       "genre": "Punk",
       "popular_track": "muffled beneath the sound of the ocean",
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/67/cf/8267cf95-088c-6bd3-52a1-461e4203a33a/mzaf_7392535143301549032.plus.aac.p.m4a",
       "url": "https://tidal.com/browse/artist/21270307"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "name": "Favé",
       "avatar": "https://resources.tidal.com/images/513eb465/092c/4d8c/971f/78f3888a10c6/750x750.jpg",
-      "genre": "Hip-Hop/Rap",
+      "genre": "Rap/Hip Hop",
       "popular_track": "Urus",
-      "preview_url": "",
+      "preview_url": "https://cdnt-preview.dzcdn.net/api/1/1/e/8/f/0/e8fd8982ee338fb3ec7683f207d8ff80.mp3?hdnea=exp=1796777163~acl=/api/1/1/e/8/f/0/e8fd8982ee338fb3ec7683f207d8ff80.mp3*~data=user_id=0,application_id=42~hmac=a8ef8e81c8a3226bf11a129fb6ef36ad12dd6eda20e7ec24b57b96b1ff75ce65",
       "url": "https://tidal.com/browse/artist/26566096"
-    },
-    {
-      "rank": 5,
-      "name": "samlrc",
-      "avatar": "https://resources.tidal.com/images/2971b0bf/ef8f/4452/ae93/72105324d3ba/640x640.jpg",
-      "genre": "Prog-Rock/Art Rock",
-      "popular_track": "Sinner",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/f5/ac/1ff5acb3-a97c-754f-b171-d1fc7102d5ab/mzaf_1144172479562800941.plus.aac.p.m4a",
-      "url": "https://tidal.com/browse/artist/15123573"
     }
   ]
 }
