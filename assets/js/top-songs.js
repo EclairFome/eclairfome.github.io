@@ -72,11 +72,23 @@
       .replace(/"/g, "&quot;");
   }
 
+  function isPreviewUrlUsable(url) {
+    if (!url) return false;
+    const match = String(url).match(/hdnea=exp=(\d+)/);
+    if (match) {
+      const exp = Number(match[1]);
+      if (Number.isFinite(exp) && Date.now() / 1000 >= exp - 60) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   /**
    * Resolves a 30-second preview URL using cached preview_url, iTunes API, or Deezer JSONP API.
    */
   function resolvePreviewUrl(track) {
-    if (track.preview_url) {
+    if (isPreviewUrlUsable(track.preview_url)) {
       return Promise.resolve(track.preview_url);
     }
 
@@ -99,12 +111,12 @@
           track.preview_url = best.previewUrl;
           return track.preview_url;
         }
-        return fetchDeezerJsonp(query);
+        return fetchDeezerJsonp(query, track.artist, track.title);
       })
-      .catch(() => fetchDeezerJsonp(query));
+      .catch(() => fetchDeezerJsonp(query, track.artist, track.title));
   }
 
-  function fetchDeezerJsonp(query) {
+  function fetchDeezerJsonp(query, artistName, trackTitle) {
     return new Promise((resolve) => {
       const cbName = "dz_cb_" + Math.random().toString(36).slice(2, 9);
       const script = document.createElement("script");
@@ -121,14 +133,36 @@
 
       window[cbName] = function (data) {
         cleanup();
-        if (data && Array.isArray(data.data) && data.data.length > 0 && data.data[0].preview) {
-          resolve(data.data[0].preview);
+        const items = (data && Array.isArray(data.data) && data.data) || [];
+        const artistLower = (artistName || "").trim().toLowerCase();
+        const titleLower = (trackTitle || "").trim().toLowerCase();
+
+        function score(item) {
+          if (!item || !item.preview) return -1;
+          const ra = ((item.artist && item.artist.name) || "").trim().toLowerCase();
+          const rt = (item.title || "").trim().toLowerCase();
+          if (artistLower && !ra.includes(artistLower) && !artistLower.includes(ra)) {
+            return -1;
+          }
+          let s = ra === artistLower ? 4 : 1;
+          if (titleLower) {
+            if (rt === titleLower) s += 4;
+            else if (rt.includes(titleLower)) s += 2;
+          }
+          return s;
+        }
+
+        const matched = items.filter((it) => score(it) >= 0).sort((a, b) => score(b) - score(a));
+        if (matched.length > 0 && matched[0].preview) {
+          resolve(matched[0].preview);
+        } else if (!artistLower && items.length > 0 && items[0].preview) {
+          resolve(items[0].preview);
         } else {
           resolve("");
         }
       };
 
-      script.src = `https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=1&output=jsonp&callback=${cbName}`;
+      script.src = `https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=8&output=jsonp&callback=${cbName}`;
       script.onerror = function () {
         cleanup();
         resolve("");
@@ -188,6 +222,7 @@
       const audio = new Audio(previewUrl);
       audio.volume = 0.75;
       currentAudio = audio;
+      let tryingFallback = false;
 
       audio.addEventListener("timeupdate", function () {
         if (currentRow !== rowEl || !audio.duration) return;
@@ -202,8 +237,13 @@
       });
 
       audio.addEventListener("error", function () {
+        if (tryingFallback) {
+          stopCurrentPlayback();
+          return;
+        }
+        tryingFallback = true;
         // If cached preview failed, try fresh Deezer JSONP once
-        fetchDeezerJsonp(`${track.title} ${track.artist}`).then((fallbackUrl) => {
+        fetchDeezerJsonp(`${track.title} ${track.artist}`, track.artist, track.title).then((fallbackUrl) => {
           if (fallbackUrl && fallbackUrl !== previewUrl && currentRow === rowEl) {
             track.preview_url = fallbackUrl;
             audio.src = fallbackUrl;
@@ -215,7 +255,9 @@
       });
 
       audio.play().catch(() => {
-        stopCurrentPlayback();
+        if (!tryingFallback && !audio.error) {
+          stopCurrentPlayback();
+        }
       });
     });
   }

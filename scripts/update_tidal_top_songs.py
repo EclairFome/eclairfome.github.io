@@ -257,7 +257,9 @@ def resolve_artist_track_genre_and_preview(track_title: str, artist_name: str) -
     if not itunes_preview or not itunes_song_genre:
         deezer_preview, deezer_song_genre = fetch_deezer_song_info(track_title, artist_name)
 
-    preview_url = itunes_preview or deezer_preview
+    # Only persist permanent preview URLs (iTunes); Deezer URLs carry short-lived hdnea tokens
+    # and are fetched fresh in the browser via JSONP when clicked.
+    preview_url = itunes_preview or ""
     genre = (
         itunes_song_genre
         or deezer_song_genre
