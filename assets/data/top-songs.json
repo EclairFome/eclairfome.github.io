@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-11",
   "period_label": "Updated often",
   "source": "TIDAL",
   "tracks": [
@@ -25,6 +25,16 @@
     },
     {
       "rank": 3,
+      "title": "Señales",
+      "artist": "Candelabro",
+      "album": "Ahora o Nunca",
+      "cover": "https://resources.tidal.com/images/d4a40ddc/173c/40d6/8c93/651097e841f8/640x640.jpg",
+      "url": "https://tidal.com/browse/track/326616885",
+      "duration_label": "2:41",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/17/95/51179581-e249-e52a-5bce-744ac2982678/mzaf_17860899489840587041.plus.aac.p.m4a"
+    },
+    {
+      "rank": 4,
       "title": "blocking a scene you can't remember",
       "artist": "PISS",
       "album": "you made me / skin on linen",
@@ -32,16 +42,6 @@
       "url": "https://tidal.com/browse/track/549280330",
       "duration_label": "4:49",
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/56/fe/6756fef6-b9ee-f948-3e19-04f7e2894fe1/mzaf_11987222000467500585.plus.aac.p.m4a"
-    },
-    {
-      "rank": 4,
-      "title": "muffled beneath the sound of the ocean",
-      "artist": "Your Arms Are My Cocoon",
-      "album": "death of a rabbit",
-      "cover": "https://resources.tidal.com/images/0e5174a9/37fc/4d1f/a88f/8077b4171aa6/640x640.jpg",
-      "url": "https://tidal.com/browse/track/377897477",
-      "duration_label": "2:26",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/67/cf/8267cf95-088c-6bd3-52a1-461e4203a33a/mzaf_7392535143301549032.plus.aac.p.m4a"
     },
     {
       "rank": 5,
