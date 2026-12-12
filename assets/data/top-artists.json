@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "period_label": "Favorite Artists",
   "source": "TIDAL",
   "artists": [
@@ -23,12 +23,12 @@
     },
     {
       "rank": 3,
-      "name": "Kerchak",
-      "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
-      "genre": "Rap/Hip Hop",
-      "popular_track": "Tarzan",
-      "preview_url": "",
-      "url": "https://tidal.com/browse/artist/30816786"
+      "name": "samlrc",
+      "avatar": "https://cdn-images.dzcdn.net/images/artist/b2273411b6bc700270a771dcb527a021/1000x1000-000000-80-0-0.jpg",
+      "genre": "Prog-Rock/Art Rock",
+      "popular_track": "Sinner",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/f5/ac/1ff5acb3-a97c-754f-b171-d1fc7102d5ab/mzaf_1144172479562800941.plus.aac.p.m4a",
+      "url": "https://tidal.com/browse/artist/15123573"
     },
     {
       "rank": 4,
@@ -41,12 +41,12 @@
     },
     {
       "rank": 5,
-      "name": "samlrc",
-      "avatar": "https://cdn-images.dzcdn.net/images/artist/b2273411b6bc700270a771dcb527a021/1000x1000-000000-80-0-0.jpg",
-      "genre": "Prog-Rock/Art Rock",
-      "popular_track": "Sinner",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/f5/ac/1ff5acb3-a97c-754f-b171-d1fc7102d5ab/mzaf_1144172479562800941.plus.aac.p.m4a",
-      "url": "https://tidal.com/browse/artist/15123573"
+      "name": "Kerchak",
+      "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
+      "genre": "Rap/Hip Hop",
+      "popular_track": "Tarzan",
+      "preview_url": "",
+      "url": "https://tidal.com/browse/artist/30816786"
     }
   ]
 }
