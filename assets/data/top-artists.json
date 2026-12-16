@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "period_label": "Favorite Artists",
   "source": "TIDAL",
   "artists": [
@@ -7,13 +7,22 @@
       "rank": 1,
       "name": "Cosmo Sheldrake",
       "avatar": "https://resources.tidal.com/images/53ba1288/f660/4179/9ce7/778ef237bb1a/750x750.jpg",
-      "genre": "Soundtrack",
-      "popular_track": "Avian Elegy",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/07/0a/5d070a07-cd3f-6be1-df2e-ff31d0e4988b/mzaf_714735272359011403.plus.aac.p.m4a",
+      "genre": "Rock",
+      "popular_track": "Rich",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dd/66/1a/dd661ab3-aa18-247f-a08b-c8f867564520/mzaf_8330135300792344589.plus.aac.p.m4a",
       "url": "https://tidal.com/browse/artist/5462037"
     },
     {
       "rank": 2,
+      "name": "samlrc",
+      "avatar": "https://cdn-images.dzcdn.net/images/artist/b2273411b6bc700270a771dcb527a021/1000x1000-000000-80-0-0.jpg",
+      "genre": "Prog-Rock/Art Rock",
+      "popular_track": "Philautia",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/30/59/c73059d1-2227-844d-5e5d-571c0b3c670e/mzaf_6812070348080444959.plus.aac.p.m4a",
+      "url": "https://tidal.com/browse/artist/15123573"
+    },
+    {
+      "rank": 3,
       "name": "AJR",
       "avatar": "https://resources.tidal.com/images/aa49e7ec/fc6d/4075/ac8a/d8b9014d042a/750x750.jpg",
       "genre": "Alternative",
@@ -22,31 +31,22 @@
       "url": "https://tidal.com/browse/artist/5073699"
     },
     {
-      "rank": 3,
-      "name": "samlrc",
-      "avatar": "https://cdn-images.dzcdn.net/images/artist/b2273411b6bc700270a771dcb527a021/1000x1000-000000-80-0-0.jpg",
-      "genre": "Prog-Rock/Art Rock",
-      "popular_track": "Sinner",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/f5/ac/1ff5acb3-a97c-754f-b171-d1fc7102d5ab/mzaf_1144172479562800941.plus.aac.p.m4a",
-      "url": "https://tidal.com/browse/artist/15123573"
-    },
-    {
       "rank": 4,
-      "name": "Kerchak",
-      "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
-      "genre": "Rap/Hip Hop",
-      "popular_track": "Tarzan",
-      "preview_url": "",
-      "url": "https://tidal.com/browse/artist/30816786"
-    },
-    {
-      "rank": 5,
       "name": "Black Country, New Road",
       "avatar": "https://resources.tidal.com/images/67215cdc/fafa/4a71/b137/7732a488fa97/750x750.jpg",
       "genre": "Alternative",
       "popular_track": "Basketball Shoes",
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/c1/4e/3fc14ed3-e19d-3178-e5a6-095555b41c2c/mzaf_14438266878990335013.plus.aac.p.m4a",
       "url": "https://tidal.com/browse/artist/17665879"
+    },
+    {
+      "rank": 5,
+      "name": "Kerchak",
+      "avatar": "https://resources.tidal.com/images/453c5750/7082/416d/8c69/1a516749bb5b/750x750.jpg",
+      "genre": "Rap/Hip Hop",
+      "popular_track": "Tarzan",
+      "preview_url": "",
+      "url": "https://tidal.com/browse/artist/30816786"
     }
   ]
 }
