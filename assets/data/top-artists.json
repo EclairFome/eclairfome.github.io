@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "period_label": "Favorite Artists",
   "source": "TIDAL",
   "artists": [
@@ -41,12 +41,12 @@
     },
     {
       "rank": 5,
-      "name": "Limitlezz",
-      "avatar": "https://resources.tidal.com/images/3443b562/38b2/4a1f/a3e6/ff3424b8cd0c/750x750.jpg",
-      "genre": "Dance",
-      "popular_track": "Hit the Road Jack",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/1d/1e/9e1d1ee9-6c6e-3244-ea4e-766001ee55fe/mzaf_11809843824118778557.plus.aac.p.m4a",
-      "url": "https://tidal.com/browse/artist/19548458"
+      "name": "Candelabro",
+      "avatar": "https://resources.tidal.com/images/419daa1f/a9c0/4e2e/99ab/9199b8e083ab/750x750.jpg",
+      "genre": "Alternative",
+      "popular_track": "Señales",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/17/95/51179581-e249-e52a-5bce-744ac2982678/mzaf_17860899489840587041.plus.aac.p.m4a",
+      "url": "https://tidal.com/browse/artist/16486302"
     }
   ]
 }
