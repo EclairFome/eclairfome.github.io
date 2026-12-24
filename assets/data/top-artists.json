@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "period_label": "Favorite Artists",
   "source": "TIDAL",
   "artists": [
@@ -23,21 +23,21 @@
     },
     {
       "rank": 3,
-      "name": "AJR",
-      "avatar": "https://resources.tidal.com/images/aa49e7ec/fc6d/4075/ac8a/d8b9014d042a/750x750.jpg",
-      "genre": "Alternative",
-      "popular_track": "Karma",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/19/86/f51986a2-05be-c18a-ebb8-601dcbecab93/mzaf_14477918538204274045.plus.aac.p.m4a",
-      "url": "https://tidal.com/browse/artist/5073699"
-    },
-    {
-      "rank": 4,
       "name": "Black Country, New Road",
       "avatar": "https://resources.tidal.com/images/67215cdc/fafa/4a71/b137/7732a488fa97/750x750.jpg",
       "genre": "Alternative",
       "popular_track": "Basketball Shoes",
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/c1/4e/3fc14ed3-e19d-3178-e5a6-095555b41c2c/mzaf_14438266878990335013.plus.aac.p.m4a",
       "url": "https://tidal.com/browse/artist/17665879"
+    },
+    {
+      "rank": 4,
+      "name": "AJR",
+      "avatar": "https://resources.tidal.com/images/aa49e7ec/fc6d/4075/ac8a/d8b9014d042a/750x750.jpg",
+      "genre": "Alternative",
+      "popular_track": "Karma",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/19/86/f51986a2-05be-c18a-ebb8-601dcbecab93/mzaf_14477918538204274045.plus.aac.p.m4a",
+      "url": "https://tidal.com/browse/artist/5073699"
     },
     {
       "rank": 5,
