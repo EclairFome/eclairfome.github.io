@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "period_label": "Favorite Artists",
   "source": "TIDAL",
   "artists": [
@@ -41,12 +41,12 @@
     },
     {
       "rank": 5,
-      "name": "Yung Rare",
-      "avatar": "https://resources.tidal.com/images/29bce0cd/db57/4780/9917/037aae619110/750x750.jpg",
-      "genre": "Rap/Hip Hop",
-      "popular_track": "AILEEN",
-      "preview_url": "",
-      "url": "https://tidal.com/browse/artist/10861663"
+      "name": "Amira Elfeky",
+      "avatar": "https://resources.tidal.com/images/bcf80239/69bd/4cf1/9a3f/5f1dd2b62510/750x750.jpg",
+      "genre": "Rock",
+      "popular_track": "Tonight (demo)",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/9a/a1/209aa19a-7dc8-943b-05a7-cf84ce90a1c3/mzaf_9288332055860343593.plus.aac.p.m4a",
+      "url": "https://tidal.com/browse/artist/21561655"
     }
   ]
 }
