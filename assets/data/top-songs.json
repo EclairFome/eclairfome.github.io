@@ -1,20 +1,40 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-28",
   "period_label": "Updated often",
   "source": "TIDAL",
   "tracks": [
     {
       "rank": 1,
-      "title": "Fracaso",
-      "artist": "Candelabro",
-      "album": "Deseo, Carne y Voluntad",
-      "cover": "https://resources.tidal.com/images/1ddbffb4/8fdb/469f/992b/ca8235684ecd/640x640.jpg",
-      "url": "https://tidal.com/browse/track/463696307",
-      "duration_label": "6:15",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/f3/ef/4bf3efbd-630b-ed35-f0cb-b457819d32c5/mzaf_4087912110059471080.plus.aac.p.m4a"
+      "title": "The Place Where He Inserted the Blade",
+      "artist": "Black Country, New Road",
+      "album": "Ants From Up There",
+      "cover": "https://resources.tidal.com/images/7e66a62d/7c58/4cb8/a2cd/456c9e544f82/640x640.jpg",
+      "url": "https://tidal.com/browse/track/201105441",
+      "duration_label": "7:13",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/00/2d/55002d7b-49dc-eaf0-0c27-304bfa32adda/mzaf_14321217240820982700.plus.aac.p.m4a"
     },
     {
       "rank": 2,
+      "title": "Traitor",
+      "artist": "Simpleton",
+      "album": "Early 90s Dancehall Lost & Found",
+      "cover": "https://resources.tidal.com/images/ff9b2001/1a09/448d/8e46/a7048dd6ec2d/640x640.jpg",
+      "url": "https://tidal.com/browse/track/224657829",
+      "duration_label": "4:03",
+      "preview_url": ""
+    },
+    {
+      "rank": 3,
+      "title": "Tonight (demo)",
+      "artist": "Amira Elfeky",
+      "album": "Tonight (demo)",
+      "cover": "https://resources.tidal.com/images/049e3667/a9ee/4ced/b19f/75bd5b323f9d/640x640.jpg",
+      "url": "https://tidal.com/browse/track/311704746",
+      "duration_label": "3:15",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/9a/a1/209aa19a-7dc8-943b-05a7-cf84ce90a1c3/mzaf_9288332055860343593.plus.aac.p.m4a"
+    },
+    {
+      "rank": 4,
       "title": "embers",
       "artist": "Dead Butterflies",
       "album": "that feeling in your chest",
@@ -24,17 +44,7 @@
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/59/5e/ac595eba-b174-8a68-ccef-df0a2cceaa67/mzaf_280911162200418837.plus.aac.p.m4a"
     },
     {
-      "rank": 3,
-      "title": "Señales",
-      "artist": "Candelabro",
-      "album": "Ahora o Nunca",
-      "cover": "https://resources.tidal.com/images/d4a40ddc/173c/40d6/8c93/651097e841f8/640x640.jpg",
-      "url": "https://tidal.com/browse/track/326616885",
-      "duration_label": "2:41",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/17/95/51179581-e249-e52a-5bce-744ac2982678/mzaf_17860899489840587041.plus.aac.p.m4a"
-    },
-    {
-      "rank": 4,
+      "rank": 5,
       "title": "blocking a scene you can't remember",
       "artist": "PISS",
       "album": "you made me / skin on linen",
@@ -42,16 +52,6 @@
       "url": "https://tidal.com/browse/track/549280330",
       "duration_label": "4:49",
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/56/fe/6756fef6-b9ee-f948-3e19-04f7e2894fe1/mzaf_11987222000467500585.plus.aac.p.m4a"
-    },
-    {
-      "rank": 5,
-      "title": "Tarzan",
-      "artist": "Kerchak",
-      "album": "Tarzan",
-      "cover": "https://resources.tidal.com/images/4b9a401d/d2b2/4851/b375/d906857f2cd6/640x640.jpg",
-      "url": "https://tidal.com/browse/track/227448338",
-      "duration_label": "3:10",
-      "preview_url": ""
     }
   ]
 }
