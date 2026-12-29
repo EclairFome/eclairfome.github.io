@@ -6,6 +6,7 @@
     "url": "https://github.com/EclairFome"
   },
   "plugins": [
-    "VolumeScrollFix.mjs"
+    "VolumeScrollFix.mjs",
+    "ListenBrainz.mjs"
   ]
 }
