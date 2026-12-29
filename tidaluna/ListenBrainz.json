@@ -1,0 +1,12 @@
+{
+  "name": "ListenBrainz",
+  "description": "Scrobbles and sets currently playing for ListenBrainz. Patched: adds automatic retry and 'Show Error Notifications' toggle (off by default) to silence transient fetch popups.",
+  "homepage": "https://github.com/Inrixia/luna-plugins#ListenBrainz",
+  "author": {
+    "name": "Inrixia (patched)",
+    "url": "https://github.com/Inrixia",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/6373693?v=4"
+  },
+  "exports": "./src/index.ts",
+  "hash": "lb-silent-1"
+}
