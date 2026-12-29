@@ -23,21 +23,21 @@
     },
     {
       "rank": 3,
-      "name": "samlrc",
-      "avatar": "https://resources.tidal.com/images/2971b0bf/ef8f/4452/ae93/72105324d3ba/750x750.jpg",
-      "genre": "Prog-Rock/Art Rock",
-      "popular_track": "Philautia",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/30/59/c73059d1-2227-844d-5e5d-571c0b3c670e/mzaf_6812070348080444959.plus.aac.p.m4a",
-      "url": "https://tidal.com/browse/artist/15123573"
-    },
-    {
-      "rank": 4,
       "name": "AJR",
       "avatar": "https://resources.tidal.com/images/aa49e7ec/fc6d/4075/ac8a/d8b9014d042a/750x750.jpg",
       "genre": "Alternative",
       "popular_track": "Karma",
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/19/86/f51986a2-05be-c18a-ebb8-601dcbecab93/mzaf_14477918538204274045.plus.aac.p.m4a",
       "url": "https://tidal.com/browse/artist/5073699"
+    },
+    {
+      "rank": 4,
+      "name": "samlrc",
+      "avatar": "https://resources.tidal.com/images/2971b0bf/ef8f/4452/ae93/72105324d3ba/750x750.jpg",
+      "genre": "Prog-Rock/Art Rock",
+      "popular_track": "Philautia",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/30/59/c73059d1-2227-844d-5e5d-571c0b3c670e/mzaf_6812070348080444959.plus.aac.p.m4a",
+      "url": "https://tidal.com/browse/artist/15123573"
     },
     {
       "rank": 5,
