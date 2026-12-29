@@ -7,6 +7,6 @@
   },
   "plugins": [
     "VolumeScrollFix.mjs",
-    "ListenBrainz.mjs"
+    "ListenBrainzSilent.mjs"
   ]
 }
