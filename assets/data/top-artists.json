@@ -23,6 +23,15 @@
     },
     {
       "rank": 3,
+      "name": "Junior Cat",
+      "avatar": "https://resources.tidal.com/images/06022b92/8222/4581/b736/2be8776f5a0d/750x750.jpg",
+      "genre": "Modern Dancehall",
+      "popular_track": "Dead Again",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/e0/47/c5e047d4-82f2-eb61-922a-549bdf4f1054/mzaf_6365256854767381168.plus.aac.p.m4a",
+      "url": "https://tidal.com/browse/artist/3761119"
+    },
+    {
+      "rank": 4,
       "name": "Cosmo Sheldrake",
       "avatar": "https://resources.tidal.com/images/53ba1288/f660/4179/9ce7/778ef237bb1a/750x750.jpg",
       "genre": "Singer/Songwriter",
@@ -31,22 +40,13 @@
       "url": "https://tidal.com/browse/artist/5462037"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "name": "Paramore",
       "avatar": "https://resources.tidal.com/images/fccc2b4b/168f/414a/9c9e/b772b6c93e57/750x750.jpg",
       "genre": "Soundtrack",
       "popular_track": "Decode",
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/13/5d/9c135d03-bc72-82bb-458e-fd2df9e056bb/mzaf_1914163733059504079.plus.aac.p.m4a",
       "url": "https://tidal.com/browse/artist/19981"
-    },
-    {
-      "rank": 5,
-      "name": "samlrc",
-      "avatar": "https://resources.tidal.com/images/2971b0bf/ef8f/4452/ae93/72105324d3ba/750x750.jpg",
-      "genre": "Prog-Rock/Art Rock",
-      "popular_track": "Philautia",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/30/59/c73059d1-2227-844d-5e5d-571c0b3c670e/mzaf_6812070348080444959.plus.aac.p.m4a",
-      "url": "https://tidal.com/browse/artist/15123573"
     }
   ]
 }
