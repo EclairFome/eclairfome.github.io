@@ -1,10 +1,20 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-30",
   "period_label": "Updated often",
   "source": "TIDAL",
   "tracks": [
     {
       "rank": 1,
+      "title": "Vientos de Santa Ana",
+      "artist": "La Texana",
+      "album": "la casa que cae",
+      "cover": "https://resources.tidal.com/images/5aed1935/ec90/4d48/99b3/84346fcde101/640x640.jpg",
+      "url": "https://tidal.com/browse/track/411626361",
+      "duration_label": "2:09",
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/03/94/d4039448-3db2-24bb-6bef-869b2309ca6f/mzaf_1626276836518337128.plus.aac.p.m4a"
+    },
+    {
+      "rank": 2,
       "title": "The Place Where He Inserted the Blade",
       "artist": "Black Country, New Road",
       "album": "Ants From Up There",
@@ -14,7 +24,7 @@
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/00/2d/55002d7b-49dc-eaf0-0c27-304bfa32adda/mzaf_14321217240820982700.plus.aac.p.m4a"
     },
     {
-      "rank": 2,
+      "rank": 3,
       "title": "Traitor",
       "artist": "Simpleton",
       "album": "Early 90s Dancehall Lost & Found",
@@ -24,7 +34,7 @@
       "preview_url": ""
     },
     {
-      "rank": 3,
+      "rank": 4,
       "title": "Tonight (demo)",
       "artist": "Amira Elfeky",
       "album": "Tonight (demo)",
@@ -34,7 +44,7 @@
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/9a/a1/209aa19a-7dc8-943b-05a7-cf84ce90a1c3/mzaf_9288332055860343593.plus.aac.p.m4a"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "title": "embers",
       "artist": "Dead Butterflies",
       "album": "that feeling in your chest",
@@ -42,16 +52,6 @@
       "url": "https://tidal.com/browse/track/407936261",
       "duration_label": "7:10",
       "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/59/5e/ac595eba-b174-8a68-ccef-df0a2cceaa67/mzaf_280911162200418837.plus.aac.p.m4a"
-    },
-    {
-      "rank": 5,
-      "title": "blocking a scene you can't remember",
-      "artist": "PISS",
-      "album": "you made me / skin on linen",
-      "cover": "https://resources.tidal.com/images/c985854b/55d1/4258/a77c/175f2cdc62ce/640x640.jpg",
-      "url": "https://tidal.com/browse/track/549280330",
-      "duration_label": "4:49",
-      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/56/fe/6756fef6-b9ee-f948-3e19-04f7e2894fe1/mzaf_11987222000467500585.plus.aac.p.m4a"
     }
   ]
 }
